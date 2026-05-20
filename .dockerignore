@@ -1,0 +1,5 @@
+cache/
+output/
+.env
+.git/
+__pycache__/
