@@ -17,7 +17,8 @@
       "Bash(pip install *)",
       "Bash(D:/work/urlVideo/.venv/Scripts/python.exe *)",
       "Bash(python -c \"from extractors.transcriber import download_audio, transcribe_audio, audio_to_text; print\\('transcriber.py imports OK'\\)\")",
-      "Bash(python -c ' *)"
+      "Bash(python -c ' *)",
+      "Bash(git *)"
     ]
   }
 }

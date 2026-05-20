@@ -41,6 +41,7 @@ def extract_node(state: VideoAgentState) -> dict:
     error: Optional[str] = None
     transcript = ""
     transcript_path = ""
+    video_title = ""
 
     try:
         if platform == "bilibili":
@@ -53,6 +54,7 @@ def extract_node(state: VideoAgentState) -> dict:
             return {"error": f"不支持的平台: {platform}"}
 
         transcript, transcript_path = extractor.extract(url)
+        video_title = getattr(extractor, "video_title", "")
         if not transcript.strip():
             error = "提取到的内容为空"
     except Exception as e:
@@ -61,6 +63,7 @@ def extract_node(state: VideoAgentState) -> dict:
     return {
         "transcript": transcript,
         "transcript_path": transcript_path,
+        "video_title": video_title,
         "error": error,
     }
 
@@ -80,7 +83,14 @@ def summarize_node(state: VideoAgentState) -> dict:
     summary = ""
 
     try:
-        summary = llm.summarize(transcript, state.get("video_title", "视频"))
+        for attempt in range(2):
+            try:
+                summary = llm.summarize(transcript, state.get("video_title", "视频"))
+                break
+            except Exception as e:
+                if attempt == 0:
+                    continue  # 重试一次
+                raise  # 第二次失败则抛出
     except Exception as e:
         error = f"总结失败: {type(e).__name__}: {e}"
 

@@ -42,6 +42,7 @@ class BilibiliExtractor(BaseExtractor):
     async def _get_subtitle_api(self, bvid: str) -> str | None:
         v = video.Video(bvid=bvid)
         info = await v.get_info()
+        self.video_title = info.get("title", "")
         cid = info["cid"]
 
         subtitle_data = await v.get_subtitle(cid)

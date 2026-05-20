@@ -12,7 +12,7 @@ def _get_model(model_size: str = "base"):
 def _get_video_id(url: str) -> str:
     result = subprocess.run(
         ["yt-dlp", "--print", "id", url],
-        capture_output=True, text=True, check=True,
+        capture_output=True, text=True, check=True, timeout=30,
     )
     return result.stdout.strip()
 
@@ -28,7 +28,7 @@ def download_audio(url: str, output_dir: str = "cache") -> str:
         "--postprocessor-args", "-ar 16000 -ac 1",
         "-o", output_path,
         url,
-    ], check=True)
+    ], check=True, timeout=300)
 
     wav_path = os.path.join(output_dir, f"{video_id}.wav")
     if not os.path.exists(wav_path):
