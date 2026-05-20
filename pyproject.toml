@@ -1,0 +1,25 @@
+[project]
+name = "video-summary-agent"
+version = "0.1.0"
+description = "交互式视频内容提取与总结 Agent"
+requires-python = ">=3.12"
+dependencies = [
+    "langgraph>=0.4",
+    "langchain-core>=0.3",
+    "openai>=1.0",
+    "yt-dlp>=2024.0",
+    "bilibili-api-python>=17.0",
+    "faster-whisper>=1.0",
+    "python-dotenv>=1.0",
+]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["agent*", "extractors*", "llm*"]
+exclude = ["cache", "output"]
+
+[project.scripts]
+video-agent = "main:main"
