@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(uv --version)",
+      "Bash(uv venv *)",
+      "Bash(uv pip *)",
+      "Bash(.venv/Scripts/python.exe --version)",
+      "Bash(taskkill /F /IM python.exe)",
+      "Bash(taskkill /F /IM uv.exe)",
+      "Bash(rm -f /c/Users/shiqi/AppData/Local/uv/cache/wheels-v6/pypi/openai/openai-2.37.0-py3-none-any.lock)",
+      "Bash(rm -f /c/Users/shiqi/AppData/Local/uv/cache/wheels-v6/pypi/*/*.lock)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(uv run *)",
+      "Bash(uv sync *)",
+      "Bash(pip install *)"
+    ]
+  }
+}

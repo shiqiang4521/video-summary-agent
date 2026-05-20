@@ -2,7 +2,10 @@ import os
 from openai import OpenAI
 from .base import BaseLLM
 
-SUMMARIZE_PROMPT = """你是一个视频内容总结助手。以下是视频 "{title}" 的文字转录内容。
+SUMMARIZE_PROMPT = """你是一个视频内容总结助手。以下是视频 "{title}" 的文字转录内容：
+
+{transcript}
+
 请用 Markdown 格式输出总结，包含：
 
 ## 📝 内容概要
@@ -22,23 +25,26 @@ SUMMARIZE_PROMPT = """你是一个视频内容总结助手。以下是视频 "{t
 class OpenAICompatibleLLM(BaseLLM):
     def __init__(
         self,
-        api_key: str | None = None,
+        api_key: str,
         base_url: str | None = None,
         model: str = "deepseek-v4-flash",
     ):
-        self.client = OpenAI(
-            api_key=api_key or os.getenv("DEEPSEEK_API_KEY"),
-            base_url=base_url or os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com/v1"),
-        )
+        self.client = OpenAI(api_key=api_key, base_url=base_url)
         self.model = model
 
     def summarize(self, transcript: str, title: str) -> str:
-        resp = self.client.chat.completions.create(
-            model=self.model,
-            messages=[
-                {"role": "system", "content": "你是一个专业的视频内容总结助手。"},
-                {"role": "user", "content": SUMMARIZE_PROMPT.format(title=title, transcript=transcript)},
-            ],
-            temperature=0.3,
-        )
-        return resp.choices[0].message.content or ""
+        if not transcript.strip():
+            return ""
+
+        try:
+            resp = self.client.chat.completions.create(
+                model=self.model,
+                messages=[
+                    {"role": "system", "content": "你是一个专业的视频内容总结助手。"},
+                    {"role": "user", "content": SUMMARIZE_PROMPT.format(title=title, transcript=transcript)},
+                ],
+                temperature=0.3,
+            )
+            return resp.choices[0].message.content or ""
+        except Exception as e:
+            raise RuntimeError(f"LLM 总结失败: {e}") from e
