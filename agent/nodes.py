@@ -14,9 +14,9 @@ def parse_url_node(state: VideoAgentState) -> dict:
 
     if "bilibili.com" in url:
         platform = "bilibili"
-        match = re.search(r"BV\w+", url)
+        match = re.search(r"BV[0-9A-Za-z]{10}", url)
         if not match:
-            error = "无法从 Bilibili 链接中提取 BVID"
+            error = "无法从 Bilibili 链接中提取有效的 BVID"
     elif "douyin.com" in url:
         platform = "douyin"
         match = re.search(r"/video/(\d+)", url)
