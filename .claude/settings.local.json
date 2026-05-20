@@ -14,7 +14,8 @@
       "Bash(git commit *)",
       "Bash(uv run *)",
       "Bash(uv sync *)",
-      "Bash(pip install *)"
+      "Bash(pip install *)",
+      "Bash(D:/work/urlVideo/.venv/Scripts/python.exe *)"
     ]
   }
 }

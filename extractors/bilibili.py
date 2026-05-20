@@ -2,6 +2,7 @@ import json
 import os
 import re
 import asyncio
+import requests
 from bilibili_api import video
 from .base import BaseExtractor
 
@@ -12,9 +13,9 @@ class BilibiliExtractor(BaseExtractor):
         os.makedirs(cache_dir, exist_ok=True)
 
     def _extract_bvid(self, url: str) -> str:
-        match = re.search(r"BV\w+", url)
+        match = re.search(r"BV[0-9A-Za-z]{10}", url)
         if not match:
-            raise ValueError("无法从链接中提取 BVID")
+            raise ValueError("无法从链接中提取有效的 BVID")
         return match.group(0)
 
     def extract(self, url: str) -> tuple[str, str]:
@@ -51,7 +52,6 @@ class BilibiliExtractor(BaseExtractor):
             if not sub_url.startswith("http"):
                 sub_url = "https:" + sub_url
 
-            import requests
             resp = requests.get(sub_url)
             if resp.ok:
                 body = resp.json().get("body", [])
